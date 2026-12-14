@@ -1,0 +1,85 @@
+<section id="campaign-policy-tradeoffs" data-viz-composition>
+  <h2>전화 대상 선정 정책 비교</h2>
+  <p class="text-small text-muted">같은 Test에서 정책마다 711명 선정</p>
+  <div data-viz-container></div>
+  <details>
+    <summary>비중 계산에 사용한 인원</summary>
+    <ul>
+      <li>기존 스플라인 · 상위 두 직업·연령대 조합 626명 / 711명 · 가장 큰 연령대 360명 / 711명</li>
+      <li>포착 유지 · 상위 두 직업·연령대 조합 568명 / 711명 · 가장 큰 연령대 319명 / 711명</li>
+      <li>쏠림 완화 · 상위 두 직업·연령대 조합 401명 / 711명 · 가장 큰 연령대 284명 / 711명</li>
+      <li>포착·쏠림 균형 · 상위 두 직업·연령대 조합 485명 / 711명 · 가장 큰 연령대 248명 / 711명</li>
+    </ul>
+  </details>
+  <script type="application/json" data-viz-chart>
+    {
+      "charts": [
+        {
+          "id": "campaign-capture-concentration",
+          "title": "가입 포착과 집단 쏠림",
+          "description": "왼쪽 위로 갈수록 쏠림이 적고 가입 포착이 많아요.",
+          "summary": "기존 스플라인 255건과 88.0%, 포착 유지 257건과 79.9%, 쏠림 완화 245건과 56.4%, 포착·쏠림 균형 247건과 68.2%입니다.",
+          "height": 300,
+          "spec": {
+            "type": "scatter",
+            "x": "topTwoPercent",
+            "y": "captured",
+            "xLabel": "상위 두 직업·연령대 조합 비중 (%)",
+            "yLabel": "실제 가입 포착 (건)",
+            "xDomain": [50, 100],
+            "yDomain": [240, 263],
+            "startAtZero": false,
+            "rowId": "policy",
+            "annotations": [
+              {"kind": "point", "id": "baseline-mark", "field": "captured", "rowId": "baseline", "label": "기존 255건"},
+              {"kind": "point", "id": "capture-mark", "field": "captured", "rowId": "capture", "label": "포착 유지 257건"},
+              {"kind": "point", "id": "spread-mark", "field": "captured", "rowId": "spread", "label": "쏠림 완화 245건"},
+              {"kind": "point", "id": "balance-mark", "field": "captured", "rowId": "balance", "label": "균형 247건"}
+            ]
+          },
+          "columns": ["policy", "name", "topTwoPercent", "captured", "topTwoCount", "selected"],
+          "rows": [
+            ["baseline", "기존 스플라인", 88.04500703234881, 255, 626, 711],
+            ["capture", "포착 유지", 79.88748241912799, 257, 568, 711],
+            ["spread", "쏠림 완화", 56.39943741209564, 245, 401, 711],
+            ["balance", "포착·쏠림 균형", 68.21378340365682, 247, 485, 711]
+          ]
+        },
+        {
+          "id": "campaign-largest-age-share",
+          "title": "가장 많이 선정된 연령대의 비중",
+          "description": "정책별로 가장 인원이 많은 연령대 하나의 비중이에요.",
+          "summary": "기존 스플라인 50.6%, 포착 유지 44.9%, 쏠림 완화 39.9%, 포착·쏠림 균형 34.9%입니다.",
+          "height": 300,
+          "spec": {
+            "type": "horizontalBar",
+            "y": "정책",
+            "x": "비중",
+            "xLabel": "선정 인원 중 비중 (%)",
+            "xDomain": [0, 0.6],
+            "showValues": true,
+            "valueFormat": {"style": "percent", "minimumFractionDigits": 1, "maximumFractionDigits": 1},
+            "tooltipFields": [
+              {"field": "최다 연령대 인원", "label": "최다 연령대 인원 (명)"},
+              {"field": "전체 선정", "label": "전체 선정 (명)"}
+            ]
+          },
+          "columns": ["정책", "비중", "최다 연령대 인원", "전체 선정"],
+          "rows": [
+            ["기존 스플라인", 0.5063291139240507, 360, 711],
+            ["포착 유지", 0.44866385372714485, 319, 711],
+            ["쏠림 완화", 0.39943741209563993, 284, 711],
+            ["포착·쏠림 균형", 0.3488045007032349, 248, 711]
+          ]
+        }
+      ]
+    }
+  </script>
+</section>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.10.3/element.js";
+
+  const root = document.getElementById("campaign-policy-tradeoffs");
+  const config = JSON.parse(root.querySelector("[data-viz-chart]").textContent);
+  mountChart(root.querySelector("[data-viz-container]"), config);
+</script>
