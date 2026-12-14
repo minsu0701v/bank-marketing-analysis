@@ -38,12 +38,15 @@ def logistic_scores(train, candidates):
     return model.decision_function(candidates)
 
 
-def fit_age_spline(train):
-    inputs = ColumnTransformer([
-        ("job", OneHotEncoder(handle_unknown="ignore"), ["job"]),
-        ("age", SplineTransformer(
-            n_knots=4, degree=3, knots="uniform", extrapolation="constant", include_bias=False
-        ), ["age"]),
-    ])
+def fit_age_spline(train, categorical_features=("job",)):
+    categories = list(categorical_features)
+    transforms = []
+    if categories:
+        name = "job" if categories == ["job"] else "categories"
+        transforms.append((name, OneHotEncoder(handle_unknown="ignore"), categories))
+    transforms.append(("age", SplineTransformer(
+        n_knots=4, degree=3, knots="uniform", extrapolation="constant", include_bias=False
+    ), ["age"]))
+    inputs = ColumnTransformer(transforms)
     model = make_pipeline(inputs, LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000))
-    return model.fit(train[["job", "age"]], train["subscribed"])
+    return model.fit(train[[*categories, "age"]], train["subscribed"])
